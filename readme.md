@@ -10,15 +10,11 @@ It can't send mail. The OAuth scope is `gmail.modify`: read, label and draft, no
 
 ## See it without installing anything
 
-<!-- Once deployed, put the URL here: **[Live demo](https://inbox-triage-demo.onrender.com)** -->
-
 ```sh
 DEMO_MODE=true python web_app.py
 ```
 
 No Google account, no OAuth client, no API key. The page replays a run genuinely recorded against `gemini-3.5-flash-lite` over the test corpus, streamed through the same events the live pipeline emits — every classification, summary and draft on screen is real model output.
-
-Because it needs no secrets, the demo is safe to host publicly — `render.yaml` deploys it as-is. See [docs/DEMO.md](docs/DEMO.md).
 
 ![The executive summary](docs/images/summary.png)
 
