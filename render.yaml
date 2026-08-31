@@ -1,0 +1,26 @@
+# Deploys the credential-free demo: the simulator replaying a recorded run.
+#
+# Connect this repo at https://dashboard.render.com/blueprints and Render reads
+# this file. Nothing here needs a secret — DEMO_MODE replays demo/demo_run.json
+# instead of calling Gmail or an LLM, which is the whole reason the demo can be
+# public.
+services:
+  - type: web
+    name: inbox-triage-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn web_app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /api/status
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Paces the replay so the pipeline reads as a sequence of steps
+      - key: DEMO_STEP_SECONDS
+        value: "0.35"
+      - key: TIMEZONE
+        value: Europe/Istanbul
+      - key: TZ_LABEL
+        value: TRT

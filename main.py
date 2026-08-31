@@ -21,51 +21,11 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src import config
 from src.config import ENABLE_S3_ARCHIVE
 from src.workflow import process_email_workflow_by_time
+from src.reporting import format_summary
 from src.cloud_storage import (
     setup_logging, cleanup_and_notify_success,
     handle_error_and_notify
 )
-
-
-def format_summary(results: dict) -> str:
-    """Render the executive summary as plain text for the log and SNS."""
-
-    summary = results.get('summary', {})
-    categories = summary.get('categories', {})
-    exec_summary = results.get('executive_summary', {})
-    overview = exec_summary.get('overview', {})
-
-    lines = []
-    lines.append(f"Emails processed : {summary.get('total_emails', 0)} "
-                 f"in {summary.get('total_threads', 0)} thread(s)")
-    lines.append(f"Urgent           : {categories.get('urgent', 0)}")
-    lines.append(f"Important        : {categories.get('important', 0)}")
-    lines.append(f"Promotions       : {categories.get('promotions', 0)}")
-    lines.append(f"Skipped          : {summary.get('skipped', 0)}")
-    lines.append(f"Drafts written   : {summary.get('responses_drafted', 0)}")
-
-    if overview.get('key_themes'):
-        lines.append("")
-        lines.append("Key themes:")
-        lines.append(f"  {overview['key_themes']}")
-
-    for title, key in (("Urgent", 'urgent_items'), ("Important", 'important_items')):
-        items = exec_summary.get(key, [])
-        if not items:
-            continue
-        lines.append("")
-        lines.append(f"{title}:")
-        for item in items[:10]:
-            deadline = f" (deadline: {item['deadline']})" if item.get('deadline') else ""
-            lines.append(f"  - {item.get('sender', 'Unknown')}: "
-                         f"{item.get('context', '')} → {item.get('action', '')}{deadline}")
-
-    errors = summary.get('errors', [])
-    if errors:
-        lines.append("")
-        lines.append(f"{len(errors)} thread(s) failed to process.")
-
-    return "\n".join(lines)
 
 
 def main():

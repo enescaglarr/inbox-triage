@@ -38,50 +38,8 @@ if config.TOKEN_STORE.lower() == 'file':
 from src.config import ENABLE_S3_ARCHIVE, SNS_TOPIC_ARN
 from src.utils import TIME_SLOTS
 from src.workflow import process_email_workflow_by_time
+from src.reporting import format_summary
 from src.cloud_storage import save_summary_to_s3, send_sns_notification
-
-
-def format_summary(results: Dict) -> str:
-    """Render the executive summary as plain text for the log and SNS."""
-
-    summary = results.get('summary', {})
-    categories = summary.get('categories', {})
-    exec_summary = results.get('executive_summary', {})
-    overview = exec_summary.get('overview', {})
-
-    lines = []
-    lines.append(f"Window           : {results.get('start_datetime', '?')} "
-                 f"-> {results.get('end_datetime', '?')}")
-    lines.append(f"Emails processed : {summary.get('total_emails', 0)} "
-                 f"in {summary.get('total_threads', 0)} thread(s)")
-    lines.append(f"Urgent           : {categories.get('urgent', 0)}")
-    lines.append(f"Important        : {categories.get('important', 0)}")
-    lines.append(f"Promotions       : {categories.get('promotions', 0)}")
-    lines.append(f"Skipped          : {summary.get('skipped', 0)}")
-    lines.append(f"Drafts written   : {summary.get('responses_drafted', 0)}")
-
-    if overview.get('key_themes'):
-        lines.append("")
-        lines.append("Key themes:")
-        lines.append(f"  {overview['key_themes']}")
-
-    for title, key in (("Urgent", 'urgent_items'), ("Important", 'important_items')):
-        items = exec_summary.get(key, [])
-        if not items:
-            continue
-        lines.append("")
-        lines.append(f"{title}:")
-        for item in items[:10]:
-            deadline = f" (deadline: {item['deadline']})" if item.get('deadline') else ""
-            lines.append(f"  - {item.get('sender', 'Unknown')}: "
-                         f"{item.get('context', '')} -> {item.get('action', '')}{deadline}")
-
-    errors = summary.get('errors', [])
-    if errors:
-        lines.append("")
-        lines.append(f"{len(errors)} thread(s) failed to process.")
-
-    return "\n".join(lines)
 
 
 def lambda_handler(event, context):
@@ -105,7 +63,7 @@ def lambda_handler(event, context):
             allow_interactive=False,
         )
 
-        report = format_summary(results)
+        report = format_summary(results, include_window=True)
         logging.info("Run summary:\n%s", report)
 
         time_period = results.get('time_period', 'unknown')

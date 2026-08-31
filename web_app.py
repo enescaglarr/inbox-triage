@@ -83,7 +83,7 @@ def index():
     return render_template(
         'index.html',
         slots=SLOT_INFO,
-        current_slot=resolve_slot(now),
+        current_slot=(demo['slot'] if demo else resolve_slot(now)),
         providers=[
             {
                 'id': name,
