@@ -1,6 +1,8 @@
-# Gmail AI Organizer
+# Inbox Triage
 
-Gmail AI Organizer is an AI email assistant that triages your inbox on a schedule. Three times a day it fetches the mail that arrived since the last run, groups it into threads, and asks an LLM to classify each thread as **urgent**, **important**, **promotions** or **skip** — then applies a colour-coded Gmail label, saves a draft reply where one is expected, and produces an executive summary of the window. It pairs a Python pipeline (Gmail API + Groq / Gemini / Ollama / Bedrock) with a Flask web simulator for replaying any single run by hand, plus an optional AWS deployment for hands-free daily operation.
+[![CI](https://github.com/enescaglarr/inbox-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/enescaglarr/inbox-triage/actions/workflows/ci.yml)
+
+Inbox Triage is an AI email assistant that triages your inbox on a schedule. Three times a day it fetches the mail that arrived since the last run, groups it into threads, and asks an LLM to classify each thread as **urgent**, **important**, **promotions** or **skip** — then applies a colour-coded Gmail label, saves a draft reply where one is expected, and produces an executive summary of the window. It pairs a Python pipeline (Gmail API + Groq / Gemini / Ollama / Bedrock) with a Flask web simulator for replaying any single run by hand, plus an optional AWS deployment for hands-free daily operation.
 
 ## Measured accuracy
 
@@ -21,8 +23,8 @@ For anyone who just wants the commands — see the [Detailed Setup Guide](#detai
 
 ```sh
 # 1. Clone and install
-git clone <your-repo-url> emailAssistant
-cd emailAssistant
+git clone https://github.com/enescaglarr/inbox-triage.git
+cd inbox-triage
 python3.12 -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -60,8 +62,8 @@ If you have several Python versions installed, use the launcher to pin 3.12 expl
 ### 2. Clone the repo and install Python dependencies
 
 ```sh
-git clone <your-repo-url> emailAssistant
-cd emailAssistant
+git clone https://github.com/enescaglarr/inbox-triage.git
+cd inbox-triage
 python3.12 -m venv venv
 ```
 
