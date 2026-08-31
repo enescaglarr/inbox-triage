@@ -6,7 +6,6 @@ from email.mime.text import MIMEText
 import base64
 import os
 from googleapiclient.discovery import build
-from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
 from email.utils import parsedate_to_datetime
 from datetime import datetime
@@ -56,6 +55,11 @@ def authenticate_gmail(allow_interactive: bool = True):
         )
 
     logging.info("No stored token; starting the browser consent flow")
+    # Imported here, not at module scope: this is the only code path that needs
+    # google-auth-oauthlib, and it never runs headless. Keeping it local means
+    # the Lambda package doesn't have to carry a library it cannot use.
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
     flow = InstalledAppFlow.from_client_secrets_file(CREDENTIALS_FILE, SCOPES)
     creds = flow.run_local_server(port=0)
     save_credentials(creds)

@@ -140,3 +140,49 @@ def test_summary_text_covers_the_categories(handler):
     for probe in ('Urgent', 'Important', 'Promotions', 'Skipped', 'Drafts written'):
         assert probe in report
     assert 'Key themes' in report
+
+
+def test_the_lambda_import_path_needs_nothing_the_package_lacks():
+    """Guards against a module-level import that only exists on a dev machine.
+
+    The deployment package carries a deliberately small dependency set, and
+    anything imported at module scope has to be in it — a missing one is not a
+    test failure but a crash on the first real invocation. `boto3` is allowed
+    because the Lambda runtime provides it; `google_auth_oauthlib` is not,
+    which is why the browser consent flow imports it inside the function.
+    """
+    import ast
+    import pathlib
+
+    packaged = {
+        'requests', 'pytz', 'google', 'googleapiclient', 'httplib2',
+        'uritemplate', 'boto3', 'botocore',
+        'src',   # the project's own package, copied into the zip by the build
+    }
+    stdlib = {
+        'json', 'os', 'sys', 'logging', 'datetime', 'typing', 'base64', 'email',
+        'pathlib', 'time', 'queue', 'threading', 'pickle', 'glob', 'argparse',
+        'importlib', 'subprocess', 're', 'collections', 'functools', 'itertools',
+    }
+    optional = {'dotenv'}   # config.py already guards this one with try/except
+
+    root = pathlib.Path(__file__).parent.parent
+    modules = [root / 'lambda_function.py'] + sorted((root / 'src').glob('*.py'))
+
+    offenders = []
+    for path in modules:
+        for node in ast.parse(path.read_text()).body:   # module scope only
+            names = []
+            if isinstance(node, ast.Import):
+                names = [a.name.split('.')[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                names = [node.module.split('.')[0]]
+            for name in names:
+                if name not in packaged | stdlib | optional:
+                    offenders.append(f'{path.name}: {name}')
+
+    assert not offenders, (
+        'module-level imports the Lambda package does not ship: '
+        + ', '.join(offenders)
+        + ' — either add it to scripts/build_lambda.sh or import it lazily'
+    )
