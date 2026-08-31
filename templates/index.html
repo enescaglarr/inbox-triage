@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail AI Organizer — Run Simulator</title>
+<style>
+  :root {
+    --surface:        #fcfcfb;
+    --surface-raised: #ffffff;
+    --surface-sunken: #f3f3f1;
+    --border:         #e2e2de;
+    --border-strong:  #cfcfc9;
+    --ink:            #1b1b19;
+    --ink-secondary:  #55554f;
+    --ink-muted:      #86867e;
+    --accent:         #2f6f5e;
+    --accent-ink:     #ffffff;
+    /* Gmail's own label colours, so the UI matches what appears in the mailbox */
+    --cat-urgent:     #cc3a21;
+    --cat-important:  #ffad47;
+    --cat-promotions: #666666;
+    --cat-skip:       #a8a8a0;
+    --good:           #2f6f5e;
+    --critical:       #b3392a;
+    --radius:         10px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface:        #16171a;
+      --surface-raised: #1e2024;
+      --surface-sunken: #121316;
+      --border:         #2d3037;
+      --border-strong:  #3d414a;
+      --ink:            #eceef1;
+      --ink-secondary:  #b0b5bd;
+      --ink-muted:      #7e848d;
+      --accent:         #58a892;
+      --accent-ink:     #10221c;
+      --cat-urgent:     #e8664c;
+      --cat-important:  #f0b45f;
+      --cat-promotions: #9a9a94;
+      --cat-skip:       #6b6f77;
+      --good:           #58a892;
+      --critical:       #e8664c;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ---------- header ---------- */
+  header { margin-bottom: 28px; }
+  h1 { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .sub { color: var(--ink-secondary); font-size: 14px; margin: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 12.5px;
+    border: 1px solid var(--border); background: var(--surface-raised);
+    color: var(--ink-secondary);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .pill.ok  .dot { background: var(--good); }
+  .pill.bad .dot { background: var(--critical); }
+  .pill.bad { color: var(--critical); border-color: var(--critical); }
+  .pill.demo { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+  .pill.demo .dot { background: var(--accent); }
+
+  /* ---------- panels ---------- */
+  .panel {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .panel h2 {
+    font-size: 12px; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-muted); margin: 0 0 14px;
+  }
+  fieldset { border: 0; margin: 0 0 24px; padding: 0; }
+  legend {
+    font-size: 12px; font-weight: 650; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-muted); padding: 0; margin-bottom: 10px;
+  }
+
+  /* ---------- slot / provider choosers ---------- */
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice label {
+    display: block; cursor: pointer;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; background: var(--surface);
+    transition: border-color .12s, background .12s;
+  }
+  .choice label:hover { border-color: var(--border-strong); }
+  .choice input:checked + label { border-color: var(--accent); background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--accent); }
+  .choice input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .choice input:disabled + label { opacity: .5; cursor: not-allowed; }
+  .choice .name { font-weight: 600; font-size: 14.5px; display: flex; align-items: baseline; gap: 8px; }
+  .choice .clock { font-variant-numeric: tabular-nums; color: var(--accent); font-size: 13px; font-weight: 600; }
+  .choice .meta { font-size: 12.5px; color: var(--ink-muted); margin-top: 3px; }
+
+  /* ---------- toggle + run ---------- */
+  .row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+    padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  .toggle { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; max-width: 560px; }
+  .toggle input { margin: 2px 0 0; width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
+  .toggle .t-name { font-weight: 600; font-size: 14px; }
+  .toggle .t-desc { font-size: 12.5px; color: var(--ink-muted); }
+  button.run {
+    background: var(--accent); color: var(--accent-ink); border: 0;
+    border-radius: var(--radius); padding: 11px 22px;
+    font-size: 14.5px; font-weight: 620; cursor: pointer; font-family: inherit;
+  }
+  button.run:hover:not(:disabled) { filter: brightness(1.08); }
+  button.run:disabled { opacity: .55; cursor: not-allowed; }
+
+  /* ---------- live log ---------- */
+  #live { display: none; }
+  .log {
+    background: var(--surface-sunken); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 14px;
+    max-height: 300px; overflow-y: auto;
+    font: 12.5px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .log-line { display: flex; gap: 10px; padding: 1px 0; }
+  .log-line .step { color: var(--ink-muted); flex: none; width: 76px; }
+  .log-line .msg { color: var(--ink-secondary); min-width: 0; word-break: break-word; }
+  .log-line.err .msg { color: var(--critical); }
+  .log-line.warn .msg { color: var(--cat-important); }
+  .log-line.hi .msg { color: var(--ink); font-weight: 600; }
+  .bar { height: 4px; background: var(--surface-sunken); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
+
+  /* ---------- stat tiles ---------- */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stat {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; background: var(--surface);
+  }
+  .stat .k { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-secondary); font-weight: 600; }
+  .stat .k .swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .stat .v { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 6px; color: var(--ink); }
+
+  /* ---------- thread cards ---------- */
+  .threads { display: flex; flex-direction: column; gap: 10px; }
+  .thread {
+    border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+    border-radius: var(--radius); padding: 13px 16px; background: var(--surface);
+  }
+  .thread.urgent     { border-left-color: var(--cat-urgent); }
+  .thread.important  { border-left-color: var(--cat-important); }
+  .thread.promotions { border-left-color: var(--cat-promotions); }
+  .thread.skip       { border-left-color: var(--cat-skip); opacity: .72; }
+  .thread .top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .thread .subject { font-weight: 620; font-size: 14.5px; flex: 1; min-width: 200px; }
+  .thread .from { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+  .thread .sum { font-size: 13.5px; color: var(--ink-secondary); margin-top: 8px; }
+  .thread .failnote {
+    font-size: 13px; color: var(--critical); margin-top: 8px;
+    padding: 7px 10px; border-radius: 6px;
+    border: 1px solid var(--critical); background: var(--surface-sunken);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px; flex: none;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 5px;
+    border: 1px solid var(--border); background: var(--surface-sunken); color: var(--ink-secondary);
+  }
+  .badge .swatch { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 5px;
+    background: var(--surface-sunken); color: var(--ink-secondary); border: 1px solid var(--border);
+  }
+  details.draft { margin-top: 10px; }
+  details.draft summary {
+    cursor: pointer; font-size: 12.5px; color: var(--accent); font-weight: 600;
+    list-style: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  details.draft summary::-webkit-details-marker { display: none; }
+  details.draft summary::before { content: "▸"; font-size: 10px; }
+  details.draft[open] summary::before { content: "▾"; }
+  details.draft pre {
+    margin: 8px 0 0; padding: 12px 14px; white-space: pre-wrap; word-break: break-word;
+    background: var(--surface-sunken); border: 1px solid var(--border); border-radius: 8px;
+    font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-secondary);
+  }
+
+  /* ---------- executive summary ---------- */
+  .themes { font-size: 14px; color: var(--ink-secondary); margin: 0 0 18px; }
+  .grp { margin-bottom: 18px; }
+  .grp:last-child { margin-bottom: 0; }
+  .grp h3 { font-size: 13px; font-weight: 650; margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+  .grp h3 .swatch { width: 9px; height: 9px; border-radius: 2px; }
+  .item { border-left: 2px solid var(--border); padding: 2px 0 2px 12px; margin-bottom: 12px; }
+  .item .who { font-weight: 620; font-size: 13.5px; }
+  .item .ctx { font-size: 13.5px; color: var(--ink-secondary); margin-top: 3px; }
+  .item .act { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+  .empty { color: var(--ink-muted); font-size: 13.5px; font-style: italic; }
+  .notice {
+    border: 1px solid var(--border); border-left: 3px solid var(--critical);
+    border-radius: var(--radius); padding: 12px 16px; margin-bottom: 20px;
+    font-size: 13.5px; color: var(--ink-secondary); background: var(--surface-raised);
+  }
+  .notice.demo-notice { border-left-color: var(--accent); }
+  .notice code {
+    font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--surface-sunken); padding: 1px 5px; border-radius: 4px;
+  }
+  table.tv { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  table.tv th, table.tv td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  table.tv th { color: var(--ink-muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  table.tv td.n { text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Gmail AI Organizer — Run Simulator</h1>
+    <p class="sub">
+      Replay any one of the three daily runs on demand. Same pipeline the cron job uses:
+      fetch → thread → classify → label → draft → summarise.
+    </p>
+    <div class="pills">
+      {% if demo_mode %}<span class="pill demo"><span class="dot"></span>Demo mode — replaying a recorded run</span>{% endif %}
+      <span class="pill">{{ timezone }} · {{ now }} {{ tz_label }}</span>
+      {% if gmail_authorized %}
+        <span class="pill ok"><span class="dot"></span>Gmail authorized</span>
+      {% else %}
+        <span class="pill bad"><span class="dot"></span>Gmail not authorized</span>
+      {% endif %}
+      {% for p in providers %}
+        <span class="pill {{ 'ok' if p.ready else 'bad' }}"><span class="dot"></span>{{ p.label }} {{ 'ready' if p.ready else 'no API key' }}</span>
+      {% endfor %}
+    </div>
+  </header>
+
+  {% if demo_mode %}
+  <div class="notice demo-notice">
+    <strong>This is a demo.</strong> No Gmail account and no API key are involved — the page
+    replays a run that was genuinely recorded against
+    {% if demo %}<code>{{ demo.model }}</code>{% endif %} over a
+    {{ demo.email_count if demo else '' }}-email test corpus, streamed through the same
+    events the live pipeline emits. Every classification, summary and draft below is real
+    model output. Run it against your own inbox by following the README.
+  </div>
+  {% elif not credentials_present %}
+  <div class="notice">
+    <strong>credentials.json is missing.</strong> Download your Gmail OAuth client from the
+    Google Cloud Console, save it as <code>credentials.json</code> in the project root, then reload this page.
+  </div>
+  {% elif not gmail_authorized %}
+  <div class="notice">
+    <strong>Gmail is not authorized yet.</strong> The first run opens a browser consent screen,
+    which works better from a terminal. Run <code>python main.py</code> once to create
+    <code>token.pickle</code>, then come back here.
+  </div>
+  {% endif %}
+
+  <form class="panel" id="controls">
+    <fieldset>
+      <legend>Which run</legend>
+      <div class="choices">
+        {% for id, s in slots.items() %}
+        <div class="choice">
+          <input type="radio" name="slot" id="slot-{{ id }}" value="{{ id }}" {{ 'checked' if id == current_slot }}>
+          <label for="slot-{{ id }}">
+            <span class="name">{{ s.label }} <span class="clock">{{ s.clock }}</span></span>
+            <span class="meta">Covers {{ s.covers }}</span>
+          </label>
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Model</legend>
+      <div class="choices">
+        {% for p in providers %}
+        <div class="choice">
+          <input type="radio" name="provider" id="prov-{{ p.id }}" value="{{ p.id }}"
+                 {{ 'checked' if p.id == default_provider and p.ready }} {{ 'disabled' if not p.ready }}>
+          <label for="prov-{{ p.id }}">
+            <span class="name">{{ p.label }}</span>
+            <span class="meta">{{ p.model }}{{ '' if p.ready else ' — API key missing' }}</span>
+          </label>
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <label class="toggle">
+        <input type="checkbox" id="apply" checked>
+        <span>
+          <span class="t-name">Write changes to Gmail</span><br>
+          <span class="t-desc">Applies coloured labels and saves draft replies to your mailbox.
+          Uncheck for a dry run — the LLM still classifies and drafts, but nothing is written.
+          Drafts are never sent either way.</span>
+        </span>
+      </label>
+      <button type="submit" class="run" id="runBtn">Run simulation</button>
+    </div>
+  </form>
+
+  <section class="panel" id="live">
+    <h2>Live progress</h2>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section id="results"></section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CATS = {
+    urgent:     { label: "Urgent",     color: "var(--cat-urgent)" },
+    important:  { label: "Important",  color: "var(--cat-important)" },
+    promotions: { label: "Promotions", color: "var(--cat-promotions)" },
+    skip:       { label: "Skipped",    color: "var(--cat-skip)" }
+  };
+
+  var form    = document.getElementById("controls");
+  var runBtn  = document.getElementById("runBtn");
+  var live    = document.getElementById("live");
+  var logEl   = document.getElementById("log");
+  var barFill = document.getElementById("barFill");
+  var results = document.getElementById("results");
+  var source  = null;
+  var done = 0, total = 0;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function swatch(color) {
+    var s = el("span", "swatch");
+    s.style.background = color;
+    return s;
+  }
+
+  function log(step, msg, kind) {
+    var line = el("div", "log-line" + (kind ? " " + kind : ""));
+    line.appendChild(el("span", "step", step));
+    line.appendChild(el("span", "msg", msg));
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setProgress(frac) {
+    barFill.style.width = Math.max(0, Math.min(1, frac)) * 100 + "%";
+  }
+
+  function fmtRange(startIso, endIso) {
+    if (!startIso || !endIso) return "";
+    var opts = { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" };
+    try {
+      return new Date(startIso).toLocaleString(undefined, opts) + " → " +
+             new Date(endIso).toLocaleString(undefined, opts);
+    } catch (e) { return startIso + " → " + endIso; }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (source) return;
+
+    var slot     = form.querySelector('input[name="slot"]:checked');
+    var provider = form.querySelector('input[name="provider"]:checked');
+    if (!provider) { alert("No model is available — add GROQ_API_KEY or GEMINI_API_KEY to your .env file."); return; }
+
+    var apply = document.getElementById("apply").checked;
+
+    logEl.innerHTML = "";
+    results.innerHTML = "";
+    live.style.display = "block";
+    setProgress(0);
+    done = 0; total = 0;
+    runBtn.disabled = true;
+    runBtn.textContent = "Running…";
+
+    var url = "/api/simulate?slot=" + encodeURIComponent(slot.value) +
+              "&provider=" + encodeURIComponent(provider.value) +
+              "&apply=" + (apply ? "1" : "0");
+
+    source = new EventSource(url);
+
+    function on(name, fn) {
+      source.addEventListener(name, function (ev) { fn(JSON.parse(ev.data)); });
+    }
+
+    on("open", function (d) {
+      log("start", "Slot: " + d.slot + " · model: " + d.provider +
+                   " · " + (d.apply_changes ? "writing to Gmail" : "dry run, no writes"), "hi");
+    });
+    on("auth",  function ()  { log("gmail", "Authenticating with Gmail…"); });
+    on("range", function (d) { log("window", "Fetching mail from " + fmtRange(d.start_datetime, d.end_datetime)); });
+    on("fetched",  function (d) { log("fetch", d.count + " message(s) in window"); });
+    on("threads",  function (d) { total = d.count; log("threads", "Grouped into " + d.count + " thread(s)", "hi"); });
+    on("thread_start", function (d) {
+      log(d.index + "/" + d.total, "Classifying: " + d.subject.slice(0, 70));
+    });
+    on("rate_limited", function (d) {
+      log("waiting", d.provider + " rate limit reached — waiting " + d.wait +
+                     "s, then continuing (retry " + d.attempt + "/" + d.total + ")", "warn");
+    });
+    on("thread_done", function (d) {
+      done++;
+      if (total) setProgress(done / (total + 1));
+      if (d.classification_failed) {
+        log(d.index + "/" + d.total, "✕ classification failed — defaulted to IMPORTANT", "err");
+        return;
+      }
+      var acts = (d.actions || []).length ? " · " + d.actions.join(", ") : "";
+      log(d.index + "/" + d.total, "→ " + (CATS[d.category] ? CATS[d.category].label : d.category).toUpperCase() +
+          " (" + d.priority + ")" + acts);
+    });
+    on("thread_error", function (d) {
+      done++;
+      log(d.index + "/" + d.total, "Failed: " + d.message, "err");
+    });
+    on("summarizing", function (d) {
+      setProgress(0.92);
+      log("summary", "Generating executive summary from " + d.threads + " thread(s)…");
+    });
+    on("error", function (d) {
+      log("error", d.message, "err");
+      renderError(d.message);
+      stop();
+    });
+    on("result", function (d) { setProgress(1); render(d); });
+    on("close", function () { log("done", "Finished.", "hi"); stop(); });
+
+    source.onerror = function () {
+      if (source && source.readyState === EventSource.CLOSED) { stop(); }
+    };
+  });
+
+  function stop() {
+    if (source) { source.close(); source = null; }
+    runBtn.disabled = false;
+    runBtn.textContent = "Run simulation";
+  }
+
+  function renderError(msg) {
+    results.innerHTML = "";
+    var n = el("div", "notice");
+    n.appendChild(el("strong", null, "Run failed. "));
+    n.appendChild(document.createTextNode(msg));
+    results.appendChild(n);
+  }
+
+  function statTile(key, value) {
+    var t = el("div", "stat");
+    var k = el("div", "k");
+    if (CATS[key]) k.appendChild(swatch(CATS[key].color));
+    k.appendChild(document.createTextNode(CATS[key] ? CATS[key].label : key));
+    t.appendChild(k);
+    t.appendChild(el("div", "v", String(value)));
+    return t;
+  }
+
+  function render(d) {
+    results.innerHTML = "";
+
+    var s   = d.summary || {};
+    var cat = s.categories || {};
+    var ex  = d.executive_summary || {};
+
+    // ---- overview -------------------------------------------------------
+    var p1 = el("section", "panel");
+    p1.appendChild(el("h2", null, "Overview"));
+
+    var meta = el("p", "sub");
+    meta.textContent = (d.slot ? d.slot.charAt(0).toUpperCase() + d.slot.slice(1) + " run · " : "") +
+                       fmtRange(d.start_datetime, d.end_datetime) + " · " +
+                       (s.total_emails || 0) + " email(s) in " + (s.total_threads || 0) + " thread(s)";
+    meta.style.marginBottom = "14px";
+    p1.appendChild(meta);
+
+    var stats = el("div", "stats");
+    stats.appendChild(statTile("urgent",     cat.urgent || 0));
+    stats.appendChild(statTile("important",  cat.important || 0));
+    stats.appendChild(statTile("promotions", cat.promotions || 0));
+    stats.appendChild(statTile("skip",       s.skipped || 0));
+    var dr = el("div", "stat");
+    var drk = el("div", "k"); drk.textContent = "Drafts written";
+    dr.appendChild(drk); dr.appendChild(el("div", "v", String(s.responses_drafted || 0)));
+    stats.appendChild(dr);
+
+    if (s.classification_failures) {
+      var cf = el("div", "stat");
+      var cfk = el("div", "k"); cfk.textContent = "Classification failed";
+      cfk.style.color = "var(--critical)";
+      cf.appendChild(cfk);
+      cf.appendChild(el("div", "v", String(s.classification_failures)));
+      cf.style.borderColor = "var(--critical)";
+      stats.appendChild(cf);
+    }
+    p1.appendChild(stats);
+
+    // Table view: the same numbers in text, so nothing depends on colour alone
+    var tbl = el("table", "tv");
+    var thead = el("thead");
+    var htr = el("tr");
+    ["Category", "Threads"].forEach(function (h, i) {
+      var th = el("th", i ? "n" : null, h); htr.appendChild(th);
+    });
+    thead.appendChild(htr); tbl.appendChild(thead);
+    var tb = el("tbody");
+    [["urgent", cat.urgent || 0], ["important", cat.important || 0],
+     ["promotions", cat.promotions || 0], ["skip", s.skipped || 0]].forEach(function (r) {
+      var tr = el("tr");
+      tr.appendChild(el("td", null, CATS[r[0]].label));
+      tr.appendChild(el("td", "n", String(r[1])));
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    p1.appendChild(tbl);
+
+    if ((s.errors || []).length) {
+      var errN = el("p", "empty", s.errors.length + " thread(s) failed — see the live log above.");
+      p1.appendChild(errN);
+    }
+    results.appendChild(p1);
+
+    // ---- executive summary ---------------------------------------------
+    if (ex && ex.overview) {
+      var p2 = el("section", "panel");
+      p2.appendChild(el("h2", null, "Executive summary"));
+      if (ex.overview.key_themes) p2.appendChild(el("p", "themes", ex.overview.key_themes));
+
+      [["urgent", "urgent_items"], ["important", "important_items"]].forEach(function (pair) {
+        var key = pair[0], items = ex[pair[1]] || [];
+        var g = el("div", "grp");
+        var h = el("h3");
+        h.appendChild(swatch(CATS[key].color));
+        h.appendChild(document.createTextNode(CATS[key].label + " (" + items.length + ")"));
+        g.appendChild(h);
+        if (!items.length) {
+          g.appendChild(el("p", "empty", "Nothing in this category."));
+        } else {
+          items.forEach(function (it) {
+            var box = el("div", "item");
+            box.appendChild(el("div", "who", (it.sender || "Unknown") + (it.subject ? " — " + it.subject : "")));
+            if (it.context) box.appendChild(el("div", "ctx", it.context));
+            var tail = [];
+            if (it.action) tail.push("Action: " + it.action);
+            if (it.deadline) tail.push("Deadline: " + it.deadline);
+            if (it.priority_reason) tail.push("Why: " + it.priority_reason);
+            if (tail.length) box.appendChild(el("div", "act", tail.join(" · ")));
+            g.appendChild(box);
+          });
+        }
+        p2.appendChild(g);
+      });
+
+      if (ex.promotions_summary) {
+        var gp = el("div", "grp");
+        var hp = el("h3");
+        hp.appendChild(swatch(CATS.promotions.color));
+        hp.appendChild(document.createTextNode("Promotions"));
+        gp.appendChild(hp);
+        gp.appendChild(el("p", "ctx", ex.promotions_summary));
+        p2.appendChild(gp);
+      }
+      results.appendChild(p2);
+    }
+
+    // ---- per-thread detail ---------------------------------------------
+    var threads = d.threads || [];
+    if (threads.length) {
+      var p3 = el("section", "panel");
+      p3.appendChild(el("h2", null, "Threads (" + threads.length + ")"));
+      var list = el("div", "threads");
+
+      threads.sort(function (a, b) {
+        var order = { urgent: 0, important: 1, promotions: 2 };
+        return (order[a.category] ?? 3) - (order[b.category] ?? 3);
+      });
+
+      threads.forEach(function (t) {
+        var card = el("div", "thread " + t.category);
+        var top = el("div", "top");
+        top.appendChild(el("div", "subject", t.subject || "(no subject)"));
+        var b = el("span", "badge");
+        b.appendChild(swatch(CATS[t.category] ? CATS[t.category].color : "var(--cat-skip)"));
+        b.appendChild(document.createTextNode(
+          (CATS[t.category] ? CATS[t.category].label : t.category) + " · " + (t.priority || "")
+        ));
+        top.appendChild(b);
+        card.appendChild(top);
+
+        if (t.sender) card.appendChild(el("div", "from", t.sender));
+        if (t.classification_failed) {
+          var warn = el("div", "failnote",
+            "The model call failed for this thread, so it was defaulted to Important — this is not a real classification.");
+          card.appendChild(warn);
+        } else if (t.content_summary) {
+          card.appendChild(el("div", "sum", t.content_summary));
+        }
+
+        var acts = el("div", "actions");
+        (t.actions_taken || []).forEach(function (a) {
+          var labels = {
+            applied_label: "Label applied in Gmail",
+            drafted_response: "Draft saved to Gmail",
+            drafted_response_preview: "Draft generated (not saved)"
+          };
+          acts.appendChild(el("span", "tag", labels[a] || a));
+        });
+        if (t.total_messages > 1) acts.appendChild(el("span", "tag", t.total_messages + " messages"));
+        if (acts.children.length) card.appendChild(acts);
+
+        var draft = (t.generated_content || {}).draft;
+        if (draft) {
+          var det = el("details", "draft");
+          det.appendChild(el("summary", null, "Draft reply"));
+          det.appendChild(el("pre", null, draft));
+          card.appendChild(det);
+        }
+        list.appendChild(card);
+      });
+
+      p3.appendChild(list);
+      results.appendChild(p3);
+    }
+
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+})();
+</script>
+</body>
+</html>

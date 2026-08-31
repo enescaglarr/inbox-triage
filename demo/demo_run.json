@@ -1,0 +1,1136 @@
+{
+  "recorded_at": "2026-08-31T01:15:26.708599",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "slot": "morning",
+  "start_datetime": "2026-08-30T17:00:00+03:00",
+  "end_datetime": "2026-08-31T09:00:00+03:00",
+  "email_count": 23,
+  "events": [
+    [
+      "thread_start",
+      {
+        "index": 1,
+        "total": 23,
+        "subject": "Contract renewal - signature needed by Friday",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 1,
+        "total": 23,
+        "subject": "Contract renewal - signature needed by Friday",
+        "sender": "Legal Team <legal@northwind-partners.com>",
+        "category": "urgent",
+        "priority": "high",
+        "reasoning": "Current date is Monday, August 31, 2026. The email states a deadline of Friday at 17:00, which is within the next 3 days (4 days? Wait, Monday to Friday is 4 days, but let's check: Mon -> Tue (1), Wed (2), Thu (3), Fri (4). Wait, current time is Monday Aug 31. Tuesday Sept 1 (1), Wednesday Sept 2 (2), Thursday Sept 3 (3), Friday Sept 4 (4). Let's re-verify rule (a): 'within the next 3 days'. Friday is 4 days away. Wait! Let's check rule (b) or if Friday is within 72 hours. 72 hours from Monday 01:13 AM is Thursday 01:13 AM. Friday is more than 72 hours away. Wait, let's re-evaluate: is a Friday deadline within 3 days if today is Monday? Monday to Friday is 4 days. Therefore, it is further out than 3 days. Let's check the importance boundary example: 'Sign and return by Friday' (Friday is 2 days away) -> urgent, rule (a) in their example assumes Friday from a Wednesday. If today is Monday, Friday is 4 days out. Wait, does it fall under important? 'Please confirm your attendance within the next two weeks -> important, the deadline is beyond 3 days.' Since Friday Sept 4 is 4 days after Monday Aug 31, it is greater than 3 days. Wait, let's check if Friday is 4 days: Aug 31 (Mon), Sep 1 (Tue), Sep 2 (Wed), Sep 3 (Thu), Sep 4 (Fri). That's 4 full days. Thus, the deadline is beyond 3 days, making it 'important' rather than 'urgent'.",
+        "content_summary": "The Legal Team sent the service agreement renewal for signature by Friday at 17:00 to prevent terms from lapsing and negotiations from re-opening. Action required is to review, sign, and return the attached contract.",
+        "requires_response": true,
+        "draft": "Thank you for sending over the renewal agreement. I am reviewing the document now and will ensure the signed copy is returned to you well ahead of Friday's 17:00 deadline. \n\nBest regards,\n\n[Your Name]",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 2,
+        "total": 23,
+        "subject": "Escalation: onboarding blocked, need an answer today",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 2,
+        "total": 23,
+        "subject": "Escalation: onboarding blocked, need an answer today",
+        "sender": "Sema Bulut <sema@clientco.com>",
+        "category": "urgent",
+        "priority": "high",
+        "reasoning": "The email describes a live service outage where 40 users cannot log in due to last night's release, and the client's director is requesting a status update by the end of the day. Because there is an active problem causing harm (blocked customers) and an immediate end-of-day deadline, this falls under urgent rule (a) and (b).",
+        "content_summary": "Sema Bulut from ClientCo reports that 40 users are blocked from logging in following last night's release. She requests a status update and fix timeline for her director by the end of the day.",
+        "requires_response": true,
+        "draft": "Hi Sema,\n\nI am so sorry for the login issues and the frustration this is causing your team. I have escalated this immediately to our senior engineering team, and they are actively investigating the cause. \n\nI understand the urgency regarding your director's EOD deadline. I will provide another status update with a resolution timeline no later than 2:00 PM today. \n\nThank you for your patience while we get this sorted out.\n\nBest regards,\n\n[Your Name]",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 3,
+        "total": 23,
+        "subject": "[P1] Payment service error rate at 34%",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 3,
+        "total": 23,
+        "subject": "[P1] Payment service error rate at 34%",
+        "sender": "Monitoring <alerts@status.internal>",
+        "category": "urgent",
+        "priority": "high",
+        "reasoning": "The email reports an active P1 incident where the payment-api error rate is at 34.2% and customer checkouts are failing. Under rule (b) for urgent classification, something is actively broken and causing harm right now, requiring immediate attention regardless of the lack of a stated deadline.",
+        "content_summary": "Monitoring alerts that the payment-api error rate has crossed the P1 threshold at 34.2% on the POST /v1/charges endpoint. Customer checkouts are currently failing and the on-call alert is unacknowledged.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 4,
+        "total": 23,
+        "subject": "Ucusunuz iptal edildi - 24 saat icinde yeniden rezervasyon yapin",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 4,
+        "total": 23,
+        "subject": "Ucusunuz iptal edildi - 24 saat icinde yeniden rezervasyon yapin",
+        "sender": "Turkish Airlines <noreply@thy.com>",
+        "category": "urgent",
+        "priority": "high",
+        "reasoning": "Current date is Monday, Aug 31, 2026. The email states that the flight on Sept 3 (3 days away) has been cancelled and requires action within 24 hours. Under rule (b), a cancelled flight requiring immediate rebooking constitutes an active problem that makes the email urgent.",
+        "content_summary": "Turkish Airlines notified you that your flight TK1982 on September 3 has been cancelled due to operational reasons. You are required to take action within 24 hours to process a refund or rebook your flight.",
+        "requires_response": true,
+        "draft": "Dear Turkish Airlines Team,\n\nThank you for notifying me about the cancellation of flight TK1982 on September 3rd. \n\nDue to these operational reasons, please process a full refund for my ticket. Alternatively, if rebooking is more efficient, I would like to be moved to the next available flight on the same day. \n\nPlease let me know which option is currently being processed and send me the updated confirmation details.\n\nBest regards,\n\n[Your Name]  \n[Your PNR / Booking Reference]  \n[Your Contact Information]",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 5,
+        "total": 23,
+        "subject": "Final notice: invoice overdue, service suspends in 48 hours",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 5,
+        "total": 23,
+        "subject": "Final notice: invoice overdue, service suspends in 48 hours",
+        "sender": "Billing <billing@cloudhost.com>",
+        "category": "urgent",
+        "priority": "high",
+        "reasoning": "Current date is Monday, Aug 31, 2026. The email states that production instances will be suspended within 48 hours if payment is not received. This falls under urgent rule (b) because a critical service is about to be cut off and active harm is imminent.",
+        "content_summary": "Billing from Cloudhost warns that invoice #INV-88213 for $840 is 21 days overdue. Payment must be made within 48 hours to prevent the automatic suspension of production instances.",
+        "requires_response": true,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 6,
+        "total": 23,
+        "subject": "Q4 roadmap - your take on the data migration item?",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 6,
+        "total": 23,
+        "subject": "Q4 roadmap - your take on the data migration item?",
+        "sender": "Deniz Aktas <deniz@northwind-partners.com>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The current date is Monday, August 31, 2026. Deniz Aktas is asking for your opinion on whether the data migration item belongs in the Q4 roadmap or should slip to Q1, with the goal of locking the roadmap next week. While there is a target to lock the roadmap next week (which is beyond 3 days), the sender explicitly removed immediate time pressure by stating 'No rush'. Therefore, it falls under the 'important' category rather than 'urgent'.",
+        "content_summary": "Deniz Aktas drafted the Q4 roadmap and asks for your opinion on whether the data migration item should be scheduled for Q4 or Q1. Although they want to lock the roadmap next week, they explicitly noted there is no rush to reply.",
+        "requires_response": true,
+        "draft": "Hi Deniz,\n\nThanks for reaching out. \n\nGiven our current team capacity and dependencies, I recommend shifting the data migration to Q1. Trying to fit it into Q4 introduces unnecessary risk to our year-end deliverables. \n\nLet's keep it in Q1 for now, and I'm happy to review the final Q4 roadmap before you lock it in next week.\n\nBest,\n\n[Your Name]",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 7,
+        "total": 23,
+        "subject": "Nightly build report - 3 failures",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 7,
+        "total": 23,
+        "subject": "Nightly build report - 3 failures",
+        "sender": "CI <ci@builds.internal>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The email is a system log/report from the CI pipeline indicating 3 test failures in the nightly build (invoice rounding assertion error, webhook retry timeout, and locale date format issue). Since this is a system report showing active errors that need attention rather than normal operation, it is classified as 'important' per the system logs rule, with no explicit deadline or live customer outage mentioned.",
+        "content_summary": "CI reports that the nightly build completed with 3 failures out of 415 tests, specifically in invoice rounding, webhook retry, and locale date formatting. No deadline or immediate outage is indicated, but the test failures require engineering review.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 8,
+        "total": 23,
+        "subject": "Reminder: quarterly review meeting yesterday 10:00",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 8,
+        "total": 23,
+        "subject": "Reminder: quarterly review meeting yesterday 10:00",
+        "sender": "Ayse Yilmaz <ayse@northwind-partners.com>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The quarterly review meeting occurred yesterday (Sunday, August 30, 2026), which is in the past. Ayse Yilmaz is following up to share that meeting notes are available in the shared drive and offers a walkthrough with no strict deadline or time pressure ('whenever suits'). Since the event has passed and there is no active crisis or urgent deadline, it is classified as 'important'.",
+        "content_summary": "Ayse Yilmaz sent a reminder regarding the quarterly review meeting that took place yesterday. She notes that the meeting notes are available in the shared drive and offers to review them with you at your convenience.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 9,
+        "total": 23,
+        "subject": "Your talk proposal has been accepted",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 9,
+        "total": 23,
+        "subject": "Your talk proposal has been accepted",
+        "sender": "PyCon TR <program@pycon.org.tr>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The email from PyCon TR states that your talk proposal was accepted and asks you to confirm your attendance. Although there is a deadline of 'the next two weeks', this is further out than the 3-day threshold for urgent emails. Therefore, it is classified as important.",
+        "content_summary": "PyCon TR accepted your talk 'Scaling Gmail automation' and requests that you confirm your attendance within the next two weeks to finalize the schedule.",
+        "requires_response": true,
+        "draft": "Dear PyCon TR Team,\n\nThank you for the great news! I am thrilled to confirm my attendance and look forward to presenting \"Scaling Gmail automation\" at the conference. \n\nPlease let me know if you need any additional information or materials from my end for the schedule finalization.\n\nBest regards,\n\n[Your Name]",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 10,
+        "total": 23,
+        "subject": "Hesabinizda olagandisi islem tespit edildi",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 10,
+        "total": 23,
+        "subject": "Hesabinizda olagandisi islem tespit edildi",
+        "sender": "Garanti BBVA <bilgilendirme@garantibbva.com.tr>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The email from Garanti BBVA warns about an unusual transaction of 2,450 TL on the user's card and advises contacting customer service if the user did not make it. There is no stated deadline or active service outage causing immediate harm within the next 72 hours, falling under the rule for security notifications that require review without a specific time-bound deadline.",
+        "content_summary": "Garanti BBVA sent a security alert regarding an unusual credit card transaction of 2,450 TL. The email advises contacting customer service immediately if the transaction was unauthorized.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 11,
+        "total": 23,
+        "subject": "Yeni proje teklifi hakkinda gorusunuz",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 11,
+        "total": 23,
+        "subject": "Yeni proje teklifi hakkinda gorusunuz",
+        "sender": "Mert Kaya <mert@tedarikci.com.tr>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The sender Mert Kaya asks for feedback on a newly prepared integration project proposal (scope and schedule). Although the sender explicitly removed immediate time pressure by stating 'Aceleniz yok, onumuzdeki hafta konusabiliriz' (No rush, we can discuss next week), a response is expected regarding the proposal.",
+        "content_summary": "Mert Kaya sent a proposal for the integration project discussed last week, requesting your review and feedback on the scope and schedule. The sender explicitly noted there is no rush and that you can discuss it next week.",
+        "requires_response": true,
+        "draft": "Merhaba Mert Bey,\n\nTeklifi aldım, teşekkür ederim. Kapsam ve zaman planını bu hafta inceleyip notlarımı hazırlayacağım. Önümüzdeki hafta yapacağımız görüşmede detayları memnuniyetle değerlendiririz.\n\nİyi çalışmalar,",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 12,
+        "total": 23,
+        "subject": "Re: Re: API rate limiting design",
+        "messages": 3
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 12,
+        "total": 23,
+        "subject": "Re: Re: API rate limiting design",
+        "sender": "Elif Sahin <elif@northwind-partners.com>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The current date is Monday, Aug 31, 2026. Elif Sahin is asking for your input on whether API rate limiting should be capped per user or per org to align with the billing model before she starts building. Although she needs an answer to proceed, she explicitly stated 'No rush' in her previous prompt or context framework, and no specific deadline within 3 days is mentioned, making this 'important' rather than 'urgent'.",
+        "content_summary": "Elif Sahin is asking for your input on whether API rate limits should be capped per user or per org to match the billing model before she begins building. She is waiting for your decision to proceed.",
+        "requires_response": true,
+        "draft": "Hi Elif,\n\nWe should cap per organization. Since our billing is tied to organization-level plans rather than individual seats, this aligns best with our current model and prevents multi-user teams from hitting unfair bottlenecks. \n\nLet me know if you need any adjustments to the spec before you start building.\n\nBest,\n[Your Name]",
+        "actions": [
+          "applied_label",
+          "drafted_response"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 13,
+        "total": 23,
+        "subject": "Son 48 saat: tum yabanci dil kitaplarinda %50 indirim",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 13,
+        "total": 23,
+        "subject": "Son 48 saat: tum yabanci dil kitaplarinda %50 indirim",
+        "sender": "Kitapyurdu <kampanya@e.kitapyurdu.com>",
+        "category": "promotions",
+        "priority": "low",
+        "reasoning": "This is a marketing email from Kitapyurdu advertising a 50% discount on foreign language books ending on Sunday. Since it is a promotional bulk email, it falls under the 'promotions' category.",
+        "content_summary": "Kitapyurdu sent a promotional email offering a 50% discount on all foreign language books, which ends on Sunday.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 14,
+        "total": 23,
+        "subject": "What's new in Vercel - August edition",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 14,
+        "total": 23,
+        "subject": "What's new in Vercel - August edition",
+        "sender": "Vercel <news@vercel.com>",
+        "category": "promotions",
+        "priority": "low",
+        "reasoning": "This email is a monthly newsletter from Vercel announcing product updates and features. Since it is marketing and non-essential bulk content with no action required or time-sensitive issue, it is classified as promotions.",
+        "content_summary": "Vercel sent its August edition newsletter detailing product updates, including faster edge functions, a new analytics dashboard, and customer stories. No action is required.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 15,
+        "total": 23,
+        "subject": "Invitation: Observability best practices webinar",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 15,
+        "total": 23,
+        "subject": "Invitation: Observability best practices webinar",
+        "sender": "Datadog <events@datadoghq.com>",
+        "category": "promotions",
+        "priority": "low",
+        "reasoning": "This email is a marketing invitation for a webinar from Datadog. It contains promotional content and non-essential bulk event information, making it a clear 'promotions' classification.",
+        "content_summary": "Datadog invites you to join a 45-minute webinar on observability at scale. Seats are limited, but registrants unable to attend live will receive a recording.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 16,
+        "total": 23,
+        "subject": "You appeared in 9 searches this week",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 16,
+        "total": 23,
+        "subject": "You appeared in 9 searches this week",
+        "sender": "LinkedIn <notifications@linkedin.com>",
+        "category": "promotions",
+        "priority": "low",
+        "reasoning": "This is an automated notification from LinkedIn encouraging profile views and promoting their Premium upgrade, which falls under marketing and non-essential bulk emails.",
+        "content_summary": "LinkedIn sent a notification stating your profile appeared in 9 searches this week. The email encourages you to see who viewed your profile by upgrading to LinkedIn Premium.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 17,
+        "total": 23,
+        "subject": "Last chance: your courses expire in 6 hours",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 17,
+        "total": 23,
+        "subject": "Last chance: your courses expire in 6 hours",
+        "sender": "Udemy <offers@udemy.com>",
+        "category": "promotions",
+        "priority": "low",
+        "reasoning": "This is a marketing email from Udemy promoting discounted courses in the user's wishlist that are about to expire. As an unsolicited promotional offer, it falls under the 'promotions' category.",
+        "content_summary": "Udemy sent a promotional reminder that discounted courses in your wishlist will expire tonight at midnight. The email encourages you to complete your purchase within the next 6 hours to keep the discount.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 18,
+        "total": 23,
+        "subject": "Nightly backup completed successfully",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 18,
+        "total": 23,
+        "subject": "Nightly backup completed successfully",
+        "category": "skip",
+        "priority": "low",
+        "reasoning": "The email is a routine system log showing normal operation (backup completed successfully with 0 errors) and explicitly states no action is required. According to the special rules for system logs/reports, error-free routine reports should be classified as 'skip'.",
+        "actions": [],
+        "skipped": true,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 19,
+        "total": 23,
+        "subject": "[enescaglar/emailAssistant] All checks have passed",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 19,
+        "total": 23,
+        "subject": "[enescaglar/emailAssistant] All checks have passed",
+        "category": "skip",
+        "priority": "low",
+        "reasoning": "The email is an automated system notification from GitHub confirming that all CI checks for the 'enescaglar/emailAssistant' repository have passed successfully with zero failures. According to the special rules for system logs/reports, reports showing normal operation with no issues are classified as 'skip'.",
+        "actions": [],
+        "skipped": true,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 20,
+        "total": 23,
+        "subject": "Siparisiniz kargoya verildi",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 20,
+        "total": 23,
+        "subject": "Siparisiniz kargoya verildi",
+        "sender": "Trendyol <bilgi@trendyol.com>",
+        "category": "important",
+        "priority": "medium",
+        "reasoning": "The current date is Monday, August 31, 2026. The email from Trendyol informs that order TY-4471902 has been shipped with an estimated delivery date of September 2 (2 days away). While the delivery date is within 3 days, shipping notifications are routine informational updates that require no action or response, fitting the 'important' category for tracking purposes rather than an urgent task.",
+        "content_summary": "Trendyol notified you that your order TY-4471902 has been shipped and is expected to be delivered on September 2. The tracking number is provided as 8829104471.",
+        "requires_response": false,
+        "draft": "",
+        "actions": [
+          "applied_label"
+        ],
+        "skipped": false,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 21,
+        "total": 23,
+        "subject": "Your password was changed successfully",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 21,
+        "total": 23,
+        "subject": "Your password was changed successfully",
+        "category": "skip",
+        "priority": "low",
+        "reasoning": "This is a routine automated notification from Google confirming that a password was successfully changed, with no errors or actions required.",
+        "actions": [],
+        "skipped": true,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 22,
+        "total": 23,
+        "subject": "Monitor is UP: api.example.com",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 22,
+        "total": 23,
+        "subject": "Monitor is UP: api.example.com",
+        "category": "skip",
+        "priority": "low",
+        "reasoning": "The email is an automated system status notification (UptimeRobot) indicating that the monitor 'api.example.com' is back up and operating normally after a brief 2-minute downtime. Following the special rules for system logs/reports, reports showing normal operation with no current issues are classified as 'skip'.",
+        "actions": [],
+        "skipped": true,
+        "classification_failed": false
+      }
+    ],
+    [
+      "thread_start",
+      {
+        "index": 23,
+        "total": 23,
+        "subject": "[RESOLVED] Elevated latency on search-api",
+        "messages": 1
+      }
+    ],
+    [
+      "thread_done",
+      {
+        "index": 23,
+        "total": 23,
+        "subject": "[RESOLVED] Elevated latency on search-api",
+        "category": "skip",
+        "priority": "low",
+        "reasoning": "The email is an automated system notification stating that a latency incident has already been resolved automatically with no customer impact and explicitly notes that no action is needed.",
+        "actions": [],
+        "skipped": true,
+        "classification_failed": false
+      }
+    ]
+  ],
+  "summary": {
+    "total_threads": 18,
+    "total_emails": 20,
+    "categories": {
+      "urgent": 5,
+      "important": 8,
+      "promotions": 5
+    },
+    "responses_drafted": 7,
+    "skipped": 5,
+    "classification_failures": 0,
+    "errors": []
+  },
+  "executive_summary": {
+    "date": "2024-05-24",
+    "overview": {
+      "total_emails": 20,
+      "urgent_count": 5,
+      "important_count": 8,
+      "promotions_count": 5,
+      "responses_drafted": 7,
+      "key_themes": "The current operations require immediate attention to critical technical escalations, billing suspensions, and legal deadlines. A significant P1 payment service error rate and a blocked client onboarding are directly impacting customers and demand urgent engineering intervention. Additionally, time-sensitive administrative tasks, such as signing a service agreement by Friday and managing travel cancellations within 24 hours, need to be cleared alongside architectural decisions and proposal reviews."
+    },
+    "urgent_items": [
+      {
+        "sender": "Legal Team <legal@northwind-partners.com>",
+        "subject": "Contract renewal - signature needed by Friday",
+        "context": "The Legal Team sent the service agreement renewal for signature to prevent contract terms from lapsing and negotiations from re-opening. This is critical to maintain existing business agreements without disruption. The required action is to review, sign, and return the attached contract before the end of the week.",
+        "action": "Review, sign, and return the attached contract",
+        "deadline": "Friday at 17:00"
+      },
+      {
+        "sender": "Sema Bulut <sema@clientco.com>",
+        "subject": "Escalation: onboarding blocked, need an answer today",
+        "context": "Sema Bulut from ClientCo reports that 40 users are blocked from logging in following last night's release, creating a major customer friction point. She is requesting a status update and fix timeline for her director. Immediate engineering triage is required to resolve the login block.",
+        "action": "Provide a status update and fix timeline to the client",
+        "deadline": "End of the day"
+      },
+      {
+        "sender": "Turkish Airlines <noreply@thy.com>",
+        "subject": "Ucusunuz iptal edildi - 24 saat icinde yeniden rezervasyon yapin",
+        "context": "Turkish Airlines notified you that flight TK1982 on September 3 has been cancelled due to operational reasons. This impacts your upcoming travel plans and requires prompt action to secure alternative arrangements. You must process a refund or rebook the flight within the 24-hour window.",
+        "action": "Process a refund or rebook the flight",
+        "deadline": "24 hours"
+      },
+      {
+        "sender": "Billing <billing@cloudhost.com>",
+        "subject": "Final notice: invoice overdue, service suspends in 48 hours",
+        "context": "Billing from Cloudhost warns that invoice #INV-88213 for $840 is 21 days overdue. If left unpaid, it risks the automatic suspension of production instances and operational downtime. Payment must be completed immediately to avoid service interruption.",
+        "action": "Make payment for invoice #INV-88213",
+        "deadline": "48 hours"
+      },
+      {
+        "sender": "Monitoring <alerts@status.internal>",
+        "subject": "[P1] Payment service error rate at 34%",
+        "context": "Monitoring alerts that the payment-api error rate has crossed the P1 threshold at 34.2% on the POST /v1/charges endpoint. Customer checkouts are currently failing, posing an immediate financial and revenue risk. The on-call alert is currently unacknowledged and requires urgent engineering response.",
+        "action": "Acknowledge alert and investigate payment-api error rate",
+        "deadline": "Immediate"
+      }
+    ],
+    "important_items": [
+      {
+        "sender": "Deniz Aktas <deniz@northwind-partners.com>",
+        "subject": "Q4 roadmap - your take on the data migration item?",
+        "context": "Deniz Aktas drafted the Q4 roadmap and is asking for your opinion on whether the data migration item should be scheduled for Q4 or Q1. Although they want to lock the roadmap next week, they explicitly noted there is no rush to reply. Your feedback will help shape year-end project prioritization and team capacity planning.",
+        "action": "Provide input on the data migration scheduling for Q4 versus Q1",
+        "priority_reason": "Impacts long-term product roadmap and resource allocation"
+      },
+      {
+        "sender": "PyCon TR <program@pycon.org.tr>",
+        "subject": "Your talk proposal has been accepted",
+        "context": "PyCon TR accepted your talk 'Scaling Gmail automation' and requests that you confirm your attendance to finalize the conference schedule. Timely confirmation ensures your speaking slot is locked in. The organizers are waiting for your response within the next two weeks.",
+        "action": "Confirm attendance and coordinate with conference organizers",
+        "priority_reason": "External speaking engagement and scheduling dependency"
+      },
+      {
+        "sender": "Mert Kaya <mert@tedarikci.com.tr>",
+        "subject": "Yeni proje teklifi hakkinda gorusunuz",
+        "context": "Mert Kaya sent a proposal for the integration project discussed last week, requesting your review and feedback on the scope and schedule. The sender explicitly noted there is no rush and that you can discuss it next week. Evaluating this proposal is important for scoping upcoming vendor partnerships.",
+        "action": "Review scope and schedule for the integration project proposal",
+        "priority_reason": "Vendor partnership and integration scope dependency"
+      },
+      {
+        "sender": "Elif Sahin <elif@northwind-partners.com>",
+        "subject": "Re: Re: API rate limiting design",
+        "context": "Elif Sahin is asking for your input on whether API rate limits should be capped per user or per org to match the billing model before she begins building. Your architectural decision is required so engineering can proceed without rework. She is currently waiting on your guidance to start implementation.",
+        "action": "Decide whether API rate limits should be capped per user or per org",
+        "priority_reason": "Blocks engineering implementation and billing alignment"
+      },
+      {
+        "sender": "CI <ci@builds.internal>",
+        "subject": "Nightly build report - 3 failures",
+        "context": "CI reports that the nightly build completed with 3 failures out of 415 tests, specifically in invoice rounding, webhook retry, and locale date formatting. While no immediate deadline or production outage is indicated, these test failures require engineering review to prevent regression in upcoming releases.",
+        "action": "Review nightly build test failures in invoice rounding, webhook retry, and locale formatting",
+        "priority_reason": "Code quality risk and potential regression in future releases"
+      },
+      {
+        "sender": "Ayse Yilmaz <ayse@northwind-partners.com>",
+        "subject": "Reminder: quarterly review meeting yesterday 10:00",
+        "context": "Ayse Yilmaz sent a reminder regarding the quarterly review meeting that took place yesterday. She notes that the meeting notes are available in the shared drive and offers to review them with you at your convenience. Staying aligned on quarterly goals is vital for internal tracking.",
+        "action": "Review quarterly meeting notes in the shared drive",
+        "priority_reason": "Internal alignment and strategic tracking"
+      },
+      {
+        "sender": "Garanti BBVA <bilgilendirme@garantibbva.com.tr>",
+        "subject": "Hesabinizda olagandisi islem tespit edildi",
+        "context": "Garanti BBVA sent a security alert regarding an unusual credit card transaction of 2,450 TL. The email advises contacting customer service immediately if the transaction was unauthorized. Prompt verification is necessary to protect against financial fraud.",
+        "action": "Verify the credit card transaction and contact customer service if unauthorized",
+        "priority_reason": "Financial security and potential fraud risk"
+      },
+      {
+        "sender": "Trendyol <bilgi@trendyol.com>",
+        "subject": "Siparisiniz kargoya verildi",
+        "context": "Trendyol notified you that your order TY-4471902 has been shipped and is expected to be delivered on September 2, with tracking number 8829104471 provided. Monitoring this delivery ensures receipt of expected items.",
+        "action": "Track shipment status for order TY-4471902",
+        "priority_reason": "Logistical tracking and delivery management"
+      }
+    ],
+    "promotions_summary": "Promotional emails consist of standard vendor updates, marketing notifications, and commercial offers.",
+    "insights": {
+      "busiest_senders": [
+        "Legal Team <legal@northwind-partners.com>",
+        "Monitoring <alerts@status.internal>",
+        "Elif Sahin <elif@northwind-partners.com>"
+      ],
+      "common_topics": [
+        "Technical escalations and errors",
+        "Project roadmap and API design reviews",
+        "Administrative renewals and security alerts"
+      ],
+      "response_rate": "7 out of 13 emails needed responses",
+      "trend_analysis": "There is a notable concentration of high-priority engineering incidents, such as P1 payment errors and client onboarding blocks, running parallel to time-sensitive administrative obligations. Stakeholders are heavily dependent on immediate architectural decisions and approvals to unblock development work."
+    }
+  },
+  "threads": [
+    {
+      "subject": "Contract renewal - signature needed by Friday",
+      "category": "urgent",
+      "priority": "high",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Thank you for sending over the renewal agreement. I am reviewing the document now and will ensure the signed copy is returned to you well ahead of Friday's 17:00 deadline. \n\nBest regards,\n\n[Your Name]"
+      },
+      "participants": [
+        "Legal Team <legal@northwind-partners.com>"
+      ],
+      "sender": "Legal Team <legal@northwind-partners.com>",
+      "content_summary": "The Legal Team sent the service agreement renewal for signature by Friday at 17:00 to prevent terms from lapsing and negotiations from re-opening. Action required is to review, sign, and return the attached contract.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T17:40:00+03:00"
+    },
+    {
+      "subject": "Escalation: onboarding blocked, need an answer today",
+      "category": "urgent",
+      "priority": "high",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Hi Sema,\n\nI am so sorry for the login issues and the frustration this is causing your team. I have escalated this immediately to our senior engineering team, and they are actively investigating the cause. \n\nI understand the urgency regarding your director's EOD deadline. I will provide another status update with a resolution timeline no later than 2:00 PM today. \n\nThank you for your patience while we get this sorted out.\n\nBest regards,\n\n[Your Name]"
+      },
+      "participants": [
+        "Sema Bulut <sema@clientco.com>"
+      ],
+      "sender": "Sema Bulut <sema@clientco.com>",
+      "content_summary": "Sema Bulut from ClientCo reports that 40 users are blocked from logging in following last night's release. She requests a status update and fix timeline for her director by the end of the day.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T18:20:00+03:00"
+    },
+    {
+      "subject": "[P1] Payment service error rate at 34%",
+      "category": "urgent",
+      "priority": "high",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Monitoring <alerts@status.internal>"
+      ],
+      "sender": "Monitoring <alerts@status.internal>",
+      "content_summary": "Monitoring alerts that the payment-api error rate has crossed the P1 threshold at 34.2% on the POST /v1/charges endpoint. Customer checkouts are currently failing and the on-call alert is unacknowledged.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T19:00:00+03:00"
+    },
+    {
+      "subject": "Ucusunuz iptal edildi - 24 saat icinde yeniden rezervasyon yapin",
+      "category": "urgent",
+      "priority": "high",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Dear Turkish Airlines Team,\n\nThank you for notifying me about the cancellation of flight TK1982 on September 3rd. \n\nDue to these operational reasons, please process a full refund for my ticket. Alternatively, if rebooking is more efficient, I would like to be moved to the next available flight on the same day. \n\nPlease let me know which option is currently being processed and send me the updated confirmation details.\n\nBest regards,\n\n[Your Name]  \n[Your PNR / Booking Reference]  \n[Your Contact Information]"
+      },
+      "participants": [
+        "Turkish Airlines <noreply@thy.com>"
+      ],
+      "sender": "Turkish Airlines <noreply@thy.com>",
+      "content_summary": "Turkish Airlines notified you that your flight TK1982 on September 3 has been cancelled due to operational reasons. You are required to take action within 24 hours to process a refund or rebook your flight.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T19:40:00+03:00"
+    },
+    {
+      "subject": "Final notice: invoice overdue, service suspends in 48 hours",
+      "category": "urgent",
+      "priority": "high",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Billing <billing@cloudhost.com>"
+      ],
+      "sender": "Billing <billing@cloudhost.com>",
+      "content_summary": "Billing from Cloudhost warns that invoice #INV-88213 for $840 is 21 days overdue. Payment must be made within 48 hours to prevent the automatic suspension of production instances.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T20:20:00+03:00"
+    },
+    {
+      "subject": "Q4 roadmap - your take on the data migration item?",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Hi Deniz,\n\nThanks for reaching out. \n\nGiven our current team capacity and dependencies, I recommend shifting the data migration to Q1. Trying to fit it into Q4 introduces unnecessary risk to our year-end deliverables. \n\nLet's keep it in Q1 for now, and I'm happy to review the final Q4 roadmap before you lock it in next week.\n\nBest,\n\n[Your Name]"
+      },
+      "participants": [
+        "Deniz Aktas <deniz@northwind-partners.com>"
+      ],
+      "sender": "Deniz Aktas <deniz@northwind-partners.com>",
+      "content_summary": "Deniz Aktas drafted the Q4 roadmap and asks for your opinion on whether the data migration item should be scheduled for Q4 or Q1. Although they want to lock the roadmap next week, they explicitly noted there is no rush to reply.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T21:00:00+03:00"
+    },
+    {
+      "subject": "Nightly build report - 3 failures",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "CI <ci@builds.internal>"
+      ],
+      "sender": "CI <ci@builds.internal>",
+      "content_summary": "CI reports that the nightly build completed with 3 failures out of 415 tests, specifically in invoice rounding, webhook retry, and locale date formatting. No deadline or immediate outage is indicated, but the test failures require engineering review.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T21:40:00+03:00"
+    },
+    {
+      "subject": "Reminder: quarterly review meeting yesterday 10:00",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Ayse Yilmaz <ayse@northwind-partners.com>"
+      ],
+      "sender": "Ayse Yilmaz <ayse@northwind-partners.com>",
+      "content_summary": "Ayse Yilmaz sent a reminder regarding the quarterly review meeting that took place yesterday. She notes that the meeting notes are available in the shared drive and offers to review them with you at your convenience.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T22:20:00+03:00"
+    },
+    {
+      "subject": "Your talk proposal has been accepted",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Dear PyCon TR Team,\n\nThank you for the great news! I am thrilled to confirm my attendance and look forward to presenting \"Scaling Gmail automation\" at the conference. \n\nPlease let me know if you need any additional information or materials from my end for the schedule finalization.\n\nBest regards,\n\n[Your Name]"
+      },
+      "participants": [
+        "PyCon TR <program@pycon.org.tr>"
+      ],
+      "sender": "PyCon TR <program@pycon.org.tr>",
+      "content_summary": "PyCon TR accepted your talk 'Scaling Gmail automation' and requests that you confirm your attendance within the next two weeks to finalize the schedule.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T23:00:00+03:00"
+    },
+    {
+      "subject": "Hesabinizda olagandisi islem tespit edildi",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Garanti BBVA <bilgilendirme@garantibbva.com.tr>"
+      ],
+      "sender": "Garanti BBVA <bilgilendirme@garantibbva.com.tr>",
+      "content_summary": "Garanti BBVA sent a security alert regarding an unusual credit card transaction of 2,450 TL. The email advises contacting customer service immediately if the transaction was unauthorized.",
+      "classification_failed": false,
+      "processed_at": "2026-08-30T23:40:00+03:00"
+    },
+    {
+      "subject": "Yeni proje teklifi hakkinda gorusunuz",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Merhaba Mert Bey,\n\nTeklifi aldım, teşekkür ederim. Kapsam ve zaman planını bu hafta inceleyip notlarımı hazırlayacağım. Önümüzdeki hafta yapacağımız görüşmede detayları memnuniyetle değerlendiririz.\n\nİyi çalışmalar,"
+      },
+      "participants": [
+        "Mert Kaya <mert@tedarikci.com.tr>"
+      ],
+      "sender": "Mert Kaya <mert@tedarikci.com.tr>",
+      "content_summary": "Mert Kaya sent a proposal for the integration project discussed last week, requesting your review and feedback on the scope and schedule. The sender explicitly noted there is no rush and that you can discuss it next week.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T00:20:00+03:00"
+    },
+    {
+      "subject": "Re: Re: API rate limiting design",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 3,
+      "requires_response": true,
+      "actions_taken": [
+        "applied_label",
+        "drafted_response"
+      ],
+      "generated_content": {
+        "draft": "Hi Elif,\n\nWe should cap per organization. Since our billing is tied to organization-level plans rather than individual seats, this aligns best with our current model and prevents multi-user teams from hitting unfair bottlenecks. \n\nLet me know if you need any adjustments to the spec before you start building.\n\nBest,\n[Your Name]"
+      },
+      "participants": [
+        "Elif Sahin <elif@northwind-partners.com>"
+      ],
+      "sender": "Elif Sahin <elif@northwind-partners.com>",
+      "content_summary": "Elif Sahin is asking for your input on whether API rate limits should be capped per user or per org to match the billing model before she begins building. She is waiting for your decision to proceed.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T01:00:00+03:00"
+    },
+    {
+      "subject": "Son 48 saat: tum yabanci dil kitaplarinda %50 indirim",
+      "category": "promotions",
+      "priority": "low",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Kitapyurdu <kampanya@e.kitapyurdu.com>"
+      ],
+      "sender": "Kitapyurdu <kampanya@e.kitapyurdu.com>",
+      "content_summary": "Kitapyurdu sent a promotional email offering a 50% discount on all foreign language books, which ends on Sunday.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T01:40:00+03:00"
+    },
+    {
+      "subject": "What's new in Vercel - August edition",
+      "category": "promotions",
+      "priority": "low",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Vercel <news@vercel.com>"
+      ],
+      "sender": "Vercel <news@vercel.com>",
+      "content_summary": "Vercel sent its August edition newsletter detailing product updates, including faster edge functions, a new analytics dashboard, and customer stories. No action is required.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T02:20:00+03:00"
+    },
+    {
+      "subject": "Invitation: Observability best practices webinar",
+      "category": "promotions",
+      "priority": "low",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Datadog <events@datadoghq.com>"
+      ],
+      "sender": "Datadog <events@datadoghq.com>",
+      "content_summary": "Datadog invites you to join a 45-minute webinar on observability at scale. Seats are limited, but registrants unable to attend live will receive a recording.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T03:00:00+03:00"
+    },
+    {
+      "subject": "You appeared in 9 searches this week",
+      "category": "promotions",
+      "priority": "low",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "LinkedIn <notifications@linkedin.com>"
+      ],
+      "sender": "LinkedIn <notifications@linkedin.com>",
+      "content_summary": "LinkedIn sent a notification stating your profile appeared in 9 searches this week. The email encourages you to see who viewed your profile by upgrading to LinkedIn Premium.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T03:40:00+03:00"
+    },
+    {
+      "subject": "Last chance: your courses expire in 6 hours",
+      "category": "promotions",
+      "priority": "low",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Udemy <offers@udemy.com>"
+      ],
+      "sender": "Udemy <offers@udemy.com>",
+      "content_summary": "Udemy sent a promotional reminder that discounted courses in your wishlist will expire tonight at midnight. The email encourages you to complete your purchase within the next 6 hours to keep the discount.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T04:20:00+03:00"
+    },
+    {
+      "subject": "Siparisiniz kargoya verildi",
+      "category": "important",
+      "priority": "medium",
+      "total_messages": 1,
+      "requires_response": false,
+      "actions_taken": [
+        "applied_label"
+      ],
+      "generated_content": {},
+      "participants": [
+        "Trendyol <bilgi@trendyol.com>"
+      ],
+      "sender": "Trendyol <bilgi@trendyol.com>",
+      "content_summary": "Trendyol notified you that your order TY-4471902 has been shipped and is expected to be delivered on September 2. The tracking number is provided as 8829104471.",
+      "classification_failed": false,
+      "processed_at": "2026-08-31T06:20:00+03:00"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 matches the Lambda runtime; 3.13 catches deprecations early
+        python-version: ['3.12', '3.13']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run tests
+        # No .env, no credentials, no network: the suite fakes Gmail and the LLM.
+        run: pytest -v
+
+  build-lambda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Build the deployment package
+        run: ./scripts/build_lambda.sh
+
+      - name: Check it is under Lambda's direct-upload limit
+        run: |
+          SIZE=$(stat -c%s build/gmail-organizer-lambda.zip)
+          echo "Package size: $((SIZE / 1024 / 1024)) MB"
+          if [ "$SIZE" -gt 52428800 ]; then
+            echo "::error::Package exceeds Lambda's 50 MB direct-upload limit"
+            exit 1
+          fi
+
+      - name: Verify the handler imports from the packaged code
+        run: |
+          cd build/package
+          TOKEN_STORE=ssm STATUS_DIR=/tmp GROQ_API_KEY=ci-test \
+            python -c "import lambda_function; print('handler ok:', lambda_function.lambda_handler.__name__)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lambda-package
+          path: build/gmail-organizer-lambda.zip
+          retention-days: 7

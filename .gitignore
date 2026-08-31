@@ -1,0 +1,51 @@
+# --- Secrets & credentials (NEVER commit) ---
+.env
+.env.local
+*.pem
+credentials.json
+token.json
+token.pickle
+client_secret*.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Virtual environments ---
+venv/
+myenv/
+env/
+.venv/
+
+# --- Build artifacts ---
+build/
+
+# --- Runtime output ---
+logs/
+*.log
+email_status_*.json
+
+.seeded_test_emails.json
+.processed_threads.json
+daily_summary_*.md
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Tooling / IDE ---
+.vscode/
+.idea/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
