@@ -39,7 +39,13 @@ def test_a_file_token_store_is_flagged_as_unusable_in_lambda(monkeypatch, caplog
     import importlib
     import logging
 
+    from src import config
+
     monkeypatch.setenv('TOKEN_STORE', 'file')
+    # The handler reads config.TOKEN_STORE, and reloading the handler alone
+    # leaves config holding whatever it was imported with.
+    importlib.reload(config)
+
     import lambda_function
     with caplog.at_level(logging.WARNING):
         importlib.reload(lambda_function)

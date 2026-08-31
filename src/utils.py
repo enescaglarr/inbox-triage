@@ -1,5 +1,4 @@
 import json
-import boto3
 import logging
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
