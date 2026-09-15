@@ -1,6 +1,7 @@
 # Inbox Triage
 
 [![CI](https://github.com/enescaglarr/inbox-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/enescaglarr/inbox-triage/actions/workflows/ci.yml)
+[![live demo](https://img.shields.io/badge/live%20demo-enescaglar.com-blue)](https://enescaglar.com/#/demo/cloud-email-triage)
 
 An AI email assistant that triages your Gmail on a schedule. Three times a day it fetches the mail that arrived since the last run, groups it into threads, and asks an LLM to classify each one as **urgent**, **important**, **promotions** or **skip** — then applies a colour-coded Gmail label, saves a draft reply where one is expected, and writes an executive summary of the window.
 
