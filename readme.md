@@ -100,7 +100,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-85 tests, no network, no credentials, no Gmail — the suite fakes the mailbox and the model so it exercises the pipeline's own logic: which threads get labelled, what a dry run actually withholds, whether a skipped thread stays out of the summary, how a rate-limited call is retried, that a failed classification is *flagged* rather than reported as a result, and that re-running a window doesn't draft twice.
+92 tests, no network, no credentials, no Gmail — the suite fakes the mailbox and the model so it exercises the pipeline's own logic: which threads get labelled, what a dry run actually withholds, whether a skipped thread stays out of the summary, how a rate-limited call is retried, that a failed classification is *flagged* rather than reported as a result, and that re-running a window doesn't draft twice.
 
 CI runs the suite on Python 3.12 and 3.13, then builds the Lambda package and checks it still imports and fits under the 50 MB direct-upload limit.
 
